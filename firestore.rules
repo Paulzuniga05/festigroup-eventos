@@ -1,0 +1,115 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Administrador = cuenta de Google verificada del dominio institucional
+    // Y que esté registrada en la colección "admins" (el id del documento es su correo).
+    function esAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.matches('.*@certus[.]edu[.]pe')
+        && exists(/databases/$(database)/documents/admins/$(request.auth.token.email));
+    }
+
+    // Editor = administrador con permiso de escritura. En su documento de "admins" el campo
+    // "rol" puede ser "editor" o "lector". Si el campo no existe, se asume "editor"
+    // (así los administradores que ya estaban registrados no pierden acceso).
+    // Un "lector" puede ver todo, pero no puede crear, editar ni borrar nada.
+    function esEditor() {
+      return esAdmin()
+        && get(/databases/$(database)/documents/admins/$(request.auth.token.email)).data.get('rol', 'editor') == 'editor';
+    }
+
+    // Cuenta institucional verificada (administrador o alumno).
+    function esCertus() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.matches('.*@certus[.]edu[.]pe');
+    }
+
+    // Cada persona solo puede consultar su propio documento (para saber si es admin y qué rol tiene).
+    // Nadie puede crear ni editar admins desde la app: se agregan desde la consola de Firebase.
+    match /admins/{correo} {
+      allow get: if request.auth != null && request.auth.token.email == correo;
+      allow list, create, update, delete: if false;
+    }
+
+    // Campos y tipos que debe tener un evento (en update se valida el documento resultante).
+    function eventoValido(d) {
+      return d.keys().hasOnly(['titulo','fecha','hora','modalidad','lugar','expositor','descripcion','estado','creadoEn','creadoPor','cupos','inscritos','foto'])
+        && d.keys().hasAll(['titulo','fecha','hora','modalidad','lugar','expositor','descripcion','estado','creadoEn','creadoPor'])
+        && d.titulo is string && d.titulo.size() >= 3 && d.titulo.size() <= 120
+        && d.fecha is string && d.fecha.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.hora is string && d.hora.matches('^([01][0-9]|2[0-3]):[0-5][0-9]$')
+        && d.modalidad in ['Presencial','Virtual','Híbrido']
+        && d.lugar is string && d.lugar.size() >= 2 && d.lugar.size() <= 150
+        && d.expositor is string && d.expositor.size() >= 2 && d.expositor.size() <= 100
+        && d.descripcion is string && d.descripcion.size() >= 10 && d.descripcion.size() <= 800
+        && d.estado in ['borrador','publicado']
+        && d.creadoPor is string
+        && (!('cupos' in d) || d.cupos == null || (d.cupos is int && d.cupos >= 1 && d.cupos <= 5000))
+        && (!('foto' in d) || d.foto == null || (d.foto is string && d.foto.size() <= 160000 && d.foto.matches('^data:image/jpeg;base64,.*')))
+        && (!('inscritos' in d) || (d.inscritos is int && d.inscritos >= 0));
+    }
+
+    // Una persona con cuenta institucional solo puede sumar 1 al contador "inscritos" de un evento
+    // publicado, y únicamente junto con su propia inscripción (se envían juntas en una transacción),
+    // sin pasar el límite de cupos.
+    function sumaSuInscripcion(eventoId) {
+      let docInscripcion = /databases/$(database)/documents/inscripciones/$(eventoId + '_' + request.auth.token.email.lower());
+      return esCertus()
+        && resource.data.estado == 'publicado'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['inscritos'])
+        && request.resource.data.inscritos == resource.data.get('inscritos', 0) + 1
+        && (resource.data.get('cupos', null) == null || request.resource.data.inscritos <= resource.data.cupos)
+        && !exists(docInscripcion)
+        && existsAfter(docInscripcion);
+    }
+
+    // Eventos:
+    // - Cualquier persona puede ABRIR un evento publicado si conoce su enlace (get),
+    //   pero no puede listar todos los eventos.
+    // - Los administradores (editor o lector) listan y leen todos los eventos.
+    // - Solo los editores crean, editan y borran.
+    match /eventos/{eventoId} {
+      allow get: if esAdmin() || resource.data.estado == 'publicado';
+      allow list: if esAdmin();
+      allow delete: if esEditor();
+      allow create: if esEditor() && eventoValido(request.resource.data)
+                    && request.resource.data.creadoPor == request.auth.uid
+                    && request.resource.data.get('inscritos', 0) == 0;
+      allow update: if (esEditor() && eventoValido(request.resource.data)) || sumaSuInscripcion(eventoId);
+    }
+
+    // Inscripciones:
+    // - El id del documento es "<eventoId>_<correo>", así una misma persona
+    //   no puede inscribirse dos veces al mismo evento (el segundo intento sería un
+    //   "update", que está prohibido).
+    // - Solo se puede inscribir a un evento que exista y esté publicado.
+    // - Hay que tener sesión con una cuenta institucional, y el correo inscrito debe ser el de esa cuenta
+    //   (nadie puede inscribir a otra persona).
+    // - Los administradores (editor o lector) leen las inscripciones; solo los editores las modifican o borran.
+    match /inscripciones/{inscripcionId} {
+      allow create: if esCertus()
+        && request.resource.data.correo == request.auth.token.email.lower()
+        && request.resource.data.keys().hasOnly(['eventoId', 'nombre', 'correo', 'programa', 'creadoEn'])
+        && request.resource.data.keys().hasAll(['eventoId', 'nombre', 'correo', 'programa', 'creadoEn'])
+        && request.resource.data.eventoId is string
+        && request.resource.data.nombre is string
+        && request.resource.data.nombre.size() >= 3 && request.resource.data.nombre.size() <= 120
+        && request.resource.data.correo is string
+        && request.resource.data.correo.size() <= 120
+        && request.resource.data.correo.matches('^[^@\\s]+@[^@\\s]+[.][^@\\s]+$')
+        && request.resource.data.correo == request.resource.data.correo.lower()
+        && request.resource.data.programa is string && request.resource.data.programa.size() <= 120
+        && request.resource.data.creadoEn == request.time
+        && inscripcionId == request.resource.data.eventoId + '_' + request.resource.data.correo
+        && get(/databases/$(database)/documents/eventos/$(request.resource.data.eventoId)).data.estado == 'publicado'
+        && getAfter(/databases/$(database)/documents/eventos/$(request.resource.data.eventoId)).data.get('inscritos', 0)
+           == get(/databases/$(database)/documents/eventos/$(request.resource.data.eventoId)).data.get('inscritos', 0) + 1;
+      allow read: if esAdmin();
+      allow update, delete: if esEditor();
+    }
+  }
+}

@@ -64,9 +64,9 @@ export default function Login() {
             </p>
           )}
 
-          <p className="login__ayuda">
-            Usa el correo Autorizado. Las cuentas sin permiso no tienen acceso.
-          </p>
+         <p className="login__ayuda">
+          Usa una cuenta de Google autorizada por FESTIGROUP.
+        </p>
         </div>
 
         <div className="login__extra">

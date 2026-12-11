@@ -6,6 +6,7 @@ import Afiche from '../components/Afiche';
 import { yaOcurrio } from '../lib/validacion';
 import FechaBloque from '../components/FechaBloque';
 import CompartirEvento from '../components/CompartirEvento';
+import { TITULO_EVENTOS } from '../marca';
 
 const POR_PAGINA = 20;
 
@@ -128,7 +129,7 @@ export default function Eventos() {
     <section>
       <header className="hero">
         <div className="hero__texto">
-          <h1>Eventos</h1>
+        <h1>EVENTOS FESTIGROUP</h1>
           <p>
             {puedeEditar
               ? 'Registra una vez cada evento; con sus datos se generan el arte y los textos.'

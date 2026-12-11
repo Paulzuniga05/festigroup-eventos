@@ -65,7 +65,7 @@ export default function Login() {
           )}
 
           <p className="login__ayuda">
-            Usa tu correo @{DOMINIO_PERMITIDO}. Las cuentas personales no tienen acceso.
+            Usa el correo Autorizado. Las cuentas sin permiso no tienen acceso.
           </p>
         </div>
 

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
-import { DOMINIO_PERMITIDO } from '../firebase';
 import { formatearFecha, inscribirse, obtenerEvento } from '../lib/eventos';
 import { yaOcurrio } from '../lib/validacion';
 import FechaBloque from '../components/FechaBloque';
@@ -162,7 +161,7 @@ export default function Inscripcion() {
           ) : !usuario ? (
             <div className="inscripcion__acceso">
               <h2>Inscríbete</h2>
-              <p>Inicia sesión con tu cuenta institucional para inscribirte.</p>
+              <p>Inicia sesión con tu cuenta de Google para inscribirte.</p>
               <button type="button" className="boton-google" onClick={alContinuar} disabled={abriendo}>
                 <IconoGoogle />
                 {abriendo ? 'Abriendo Google…' : 'Continuar con Google'}
@@ -172,7 +171,7 @@ export default function Inscripcion() {
                   {error}
                 </p>
               )}
-              <p className="login__ayuda">Usa tu correo @{DOMINIO_PERMITIDO}. Las cuentas personales no pueden inscribirse.</p>
+              <p className="login__ayuda">Puedes usar cualquier cuenta de Google.</p>
             </div>
           ) : (
             <form className="inscripcion__form" onSubmit={enviar} noValidate>

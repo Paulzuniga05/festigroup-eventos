@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
-import { DOMINIO_PERMITIDO } from '../firebase';
 import Afiche from '../components/Afiche';
 import { LOGO, NOMBRE, SUBTITULO } from '../marca';
 import IconoGoogle from '../components/IconoGoogle';

@@ -1,12 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
-import { auth, db, DOMINIO_PERMITIDO, googleProvider } from './firebase';
+import { auth, db, googleProvider } from './firebase';
 
 const AuthContext = createContext(null);
 
 const MENSAJES = {
-  dominio: `Usa tu correo institucional @${DOMINIO_PERMITIDO}. Las cuentas personales no tienen acceso.`,
+  noVerificado: 'Tu correo de Google no está verificado. Usa otra cuenta.',
   verificacion: 'No pudimos verificar tu acceso. Revisa tu conexión e inténtalo de nuevo.',
   general: 'No pudimos iniciar sesión. Inténtalo de nuevo.',
 };
@@ -26,16 +26,15 @@ export function AuthProvider({ children }) {
 
       const correo = (u.email || '').toLowerCase();
 
-      // 1) La cuenta debe ser verificada y del dominio institucional.
-      if (!u.emailVerified || !correo.endsWith(`@${DOMINIO_PERMITIDO}`)) {
-        setError(MENSAJES.dominio);
+      // 1) La cuenta de Google debe tener el correo verificado. Ya no se exige un dominio:
+      //    cualquier cuenta de Google puede tener sesión (para inscribirse a un evento).
+      if (!u.emailVerified) {
+        setError(MENSAJES.noVerificado);
         await signOut(auth);
         return;
       }
 
-      // 2) El dominio incluye a todos los estudiantes. Cualquiera con cuenta institucional
-      //    puede tener sesión (para inscribirse a un evento), pero solo quien esté en la
-      //    colección "admins" de Firestore es administrador y entra al panel.
+      // 2) Solo quien esté en la colección "admins" de Firestore es administrador y entra al panel.
       //    El campo "rol" del documento define qué puede hacer:
       //      - "editor" (o sin campo): crea, edita y consulta.
       //      - "lector": solo consulta (las reglas de Firestore también lo impiden escribir).

@@ -17,12 +17,8 @@ export const auth = getAuth(app);
 export const db = getFirestore(app);
 
 // Solo cuentas de este dominio pueden entrar.
-export const DOMINIO_PERMITIDO = 'certus.edu.pe';
-
 export const googleProvider = new GoogleAuthProvider();
-// "hd" hace que Google muestre solo las cuentas del dominio. Es una ayuda visual:
-// la validación real se hace en AuthContext.jsx y en firestore.rules.
+// Muestra siempre el selector de cuentas de Google (cualquier cuenta puede iniciar sesión).
 googleProvider.setCustomParameters({
-  hd: DOMINIO_PERMITIDO,
   prompt: 'select_account',
 });

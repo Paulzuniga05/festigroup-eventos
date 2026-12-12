@@ -1,4 +1,6 @@
 // Textos para redes sociales a partir de los datos del evento.
+import { NOMBRE } from '../marca';
+
 const fechaLarga = (fecha) => {
   const [a, m, d] = fecha.split('-').map(Number);
   return new Intl.DateTimeFormat('es-PE', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(a, m - 1, d));
@@ -21,6 +23,9 @@ const lugarTexto = (e) => {
   return `${e.modalidad} · ${lugar}`;
 };
 
+// Hashtag de la marca sin espacios (por ejemplo #FESTIGROUP).
+const HASHTAG = `#${NOMBRE.replace(/\s+/g, '')}`;
+
 export const TONOS = { cercano: 'Cercano', formal: 'Formal' };
 
 export function generarTextos(e, url, tono = 'cercano') {
@@ -32,7 +37,7 @@ export function generarTextos(e, url, tono = 'cercano') {
   const cuposFormal = e.cupos ? `\nCupos: ${e.cupos} (limitados)` : '';
 
   const whatsapp = cercano
-    ? `🚀 *${e.titulo}*
+    ? `🎉 *${e.titulo}*
 
 ${e.descripcion}
 
@@ -41,53 +46,53 @@ ${e.descripcion}
 📍 ${lugar}
 🎤 ${e.expositor}${cupos}
 
-✅ Inscríbete con tu correo CERTUS:
+✅ Inscríbete aquí con tu cuenta de Google:
 ${url}
 
 ¡Te esperamos! 💙`
     : `*${e.titulo}*
 
-El Área de TI de CERTUS le invita a participar en este evento académico.
+${NOMBRE} le invita a participar en este evento.
 
 ${e.descripcion}
 
 Fecha: ${fecha}
 Hora: ${hora}
 Lugar: ${lugar}
-Expositor: ${e.expositor}${cuposFormal}
+Anfitrión: ${e.expositor}${cuposFormal}
 
-Inscripción con su cuenta institucional (@certus.edu.pe):
+Inscripción con su cuenta de Google:
 ${url}`;
 
   const linkedin = cercano
-    ? `Nuevo evento en CERTUS: ${e.titulo} 💡
+    ? `Nuevo evento en ${NOMBRE}: ${e.titulo} 🎉
 
 ${e.descripcion}
 
-🎤 Expositor: ${e.expositor}
+🎤 ${e.expositor}
 📅 ${fecha} · ${hora}
 📍 ${lugar}${cupos}
 
-Si estudias o trabajas en tecnología, es una buena oportunidad para aprender y conectar con otros estudiantes.
+Es una buena oportunidad para compartir y pasarla bien con otras personas.
 
 Reserva tu lugar aquí 👉 ${url}
 
-#CERTUS #Tecnología #TI #Eventos #Aprendizaje`
-    : `El Área de TI de CERTUS invita a la comunidad académica al evento "${e.titulo}".
+${HASHTAG} #Eventos #Celebraciones`
+    : `${NOMBRE} invita a la comunidad al evento "${e.titulo}".
 
 ${e.descripcion}
 
-Expositor: ${e.expositor}
+Anfitrión: ${e.expositor}
 Fecha y hora: ${fecha}, ${hora}
 Modalidad y lugar: ${e.modalidad} · ${e.lugar}${cuposFormal}
 
-La inscripción se realiza con la cuenta institucional en el siguiente enlace:
+La inscripción se realiza con una cuenta de Google en el siguiente enlace:
 ${url}
 
-#CERTUS #TecnologíaDeLaInformación #EducaciónSuperior #Eventos`;
+${HASHTAG} #Eventos #Celebraciones`;
 
   const facebook = cercano
-    ? `🎓 ${e.titulo}
+    ? `🎈 ${e.titulo}
 
 ${resumir(e.descripcion, 280)}
 
@@ -95,15 +100,15 @@ ${resumir(e.descripcion, 280)}
 📍 ${lugar}
 🎤 ${e.expositor}${cupos}
 
-Inscríbete con tu cuenta @certus.edu.pe 👇
+Inscríbete con tu cuenta de Google 👇
 ${url}`
-    : `Evento académico CERTUS: ${e.titulo}
+    : `Evento ${NOMBRE}: ${e.titulo}
 
 ${resumir(e.descripcion, 280)}
 
 Fecha: ${fecha}, ${hora}
 Lugar: ${lugar}
-Expositor: ${e.expositor}${cuposFormal}
+Anfitrión: ${e.expositor}${cuposFormal}
 
 Inscripciones: ${url}`;
 

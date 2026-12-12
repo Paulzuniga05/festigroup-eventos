@@ -3,8 +3,9 @@
 
 // import logoFestigroup from './assets/festigroup-logo.png';
 // export const LOGO = logoFestigroup;
-export const LOGO = null; // sin logo por ahora
+import logoFestigroup from './assets/festigroup-logo.png';
 
+export const LOGO = logoFestigroup;
 export const NOMBRE = 'FESTIGROUP';
 export const SUBTITULO = 'Eventos y celebraciones';
 export const TITULO_EVENTOS = 'Eventos FESTIGROUP';

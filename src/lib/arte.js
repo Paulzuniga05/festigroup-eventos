@@ -1,5 +1,5 @@
 // Dibuja el afiche de un evento en un <canvas>. Todo sale de los datos del evento.
-import logoUrl from '../assets/certus-logo.png';
+import { LOGO, NOMBRE, TITULO_EVENTOS } from '../marca';
 
 export const FORMATOS = {
   cuadrado: { nombre: 'Cuadrado', uso: 'Instagram y Facebook', ancho: 1080, alto: 1080 },
@@ -18,12 +18,13 @@ const TEXTO = '"Instrument Sans", Arial, system-ui, sans-serif';
 
 let logoPromesa;
 function cargarLogo() {
+  if (!LOGO) return Promise.resolve(null);
   if (!logoPromesa) {
     logoPromesa = new Promise((ok) => {
       const img = new Image();
       img.onload = () => ok(img);
       img.onerror = () => ok(null);
-      img.src = logoUrl;
+      img.src = LOGO;
     });
   }
   return logoPromesa;
@@ -141,16 +142,13 @@ function puntos(ctx, x, y, filas, cols, paso, radio, color) {
 }
 
 function dibujarLogo(ctx, logo, x, y, alto, p) {
-  if (!logo) return 0;
-  const ancho = (logo.width / logo.height) * alto;
-  if (p.logoFondo) {
-    const pad = alto * 0.22;
-    ctx.fillStyle = p.logoFondo;
-    rectRedondeado(ctx, x - pad, y - pad, ancho + pad * 2, alto + pad * 2, (alto + pad * 2) / 2);
-    ctx.fill();
+  if (!logo) {
+    // Sin logo: se escribe el nombre de la marca.
+    ctx.fillStyle = p.texto;
+    ctx.font = `800 ${alto * 0.8}px ${TITULOS}`;
+    ctx.fillText(NOMBRE, x, y + alto * 0.8);
+    return ctx.measureText(NOMBRE).width;
   }
-  ctx.drawImage(logo, x, y, ancho, alto);
-  return ancho;
 }
 
 function dibujarQr(ctx, qr, x, y, tam, p, escala) {

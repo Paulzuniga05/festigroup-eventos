@@ -540,18 +540,31 @@ p { margin: 0; }
 .buscador__cuenta button { background: none; border: 0; padding: 4px 6px; color: var(--morado); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; }
 .mostrar-mas { display: flex; justify-content: center; margin-top: 20px; }
 .mostrar-mas .boton-secundario { margin-top: 0; }
-.login__certus {
-  height: 76px;
-  width: auto;
-  filter: none;
+/* ---------- Marca FESTIGROUP ---------- */
+.login__certus { height: 76px; width: auto; filter: none; }
+.panel__certus { height: 48px; width: auto; filter: none; }
+
+/* El logo ya trae el nombre, así que se oculta el texto repetido */
+.login__nombre, .panel__nombre { display: none; }
+
+/* Login con los colores del logo */
+.login__marca {
+  background:
+    radial-gradient(circle at 85% 10%, rgba(251, 73, 157, 0.45) 0%, transparent 45%),
+    radial-gradient(circle at 8% 96%, rgba(63, 181, 234, 0.25) 0%, transparent 40%),
+    linear-gradient(155deg, #2a0f4d 0%, #4a1a82 55%, #7a2a9e 100%);
 }
-.panel__certus {
-  height: 52px;
-  width: auto;
-  filter: none;
-}
+.login__marca > p { color: #ecd9ff; }
+.login__form { border-top: 4px solid #fb499d; }
+
+/* Recuadro del panel con la imagen de fondo */
 .hero {
   background:
-    linear-gradient(90deg, rgba(14, 28, 87, 0.9) 0%, rgba(14, 28, 87, 0.6) 55%, rgba(14, 28, 87, 0.3) 100%),
+    linear-gradient(90deg, rgba(42, 15, 77, 0.9) 0%, rgba(42, 15, 77, 0.6) 55%, rgba(42, 15, 77, 0.3) 100%),
     url('./assets/fondo-eventos.jpg') center / cover no-repeat;
+}
+.hero::before { display: none; }
+
+@media (max-width: 700px) {
+  .panel__certus { height: 34px; }
 }

@@ -203,7 +203,7 @@ export async function dibujarArte(canvas, { evento, plantilla, formato, qr, url 
 
     ctx.fillStyle = p.suave;
     ctx.font = `700 22px ${TEXTO}`;
-    ctx.fillText('EVENTO ACADÉMICO DE TI', m, logoFin + 62);
+    ctx.fillText('EVENTOS FESTIGROUP', m, logoFin + 62);
 
     const t = ajustarTitulo(ctx, evento.titulo, colAncho, 3, 66, 40);
     ctx.fillStyle = p.texto;
@@ -284,7 +284,7 @@ export async function dibujarArte(canvas, { evento, plantilla, formato, qr, url 
     let y = finFila + (formato === 'vertical' ? W * 0.1 : W * 0.045);
     ctx.fillStyle = p.suave;
     ctx.font = `700 ${W * 0.026}px ${TEXTO}`;
-    ctx.fillText('EVENTO ACADÉMICO DE TI', m, y);
+    ctx.fillText('EVENTOS FESTIGROUP', m, y);
     y += W * 0.02;
 
     const limiteInferior = H - m * 1.15;

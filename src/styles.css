@@ -1,8 +1,8 @@
 :root {
-  --marino: #0e1c57;
-  --marino-hover: #1e2f7a;
-  --orquidea: #a33bae;
-  --orquidea-suave: #f1e2f4;
+  --marino: #2a0f4d;
+  --marino-hover: #3d1670;
+  --orquidea: #e0348a;
+  --orquidea-suave: #fde3f1;
   --fondo: #f5f4f8;
   --superficie: #ffffff;
   --texto: #191a2e;
@@ -249,7 +249,7 @@ p { margin: 0; }
 .tile span { font-size: 14px; font-weight: 600; opacity: .92; }
 .tile:hover { transform: translateY(-2px); }
 .tile[aria-pressed='true'] { outline: 3px solid #fff; outline-offset: -6px; box-shadow: 0 10px 26px rgba(14,28,87,.35); }
-.tile--marino { background: #14297a; }
+.tile--marino { background: #5b2bb5; }
 .tile--turquesa { background: var(--turquesa); }
 .tile--morado { background: var(--morado); }
 .tile--rosa { background: var(--rosa); }
@@ -280,10 +280,10 @@ p { margin: 0; }
 }
 .evento:hover { border-color: var(--borde-fuerte); box-shadow: 0 6px 18px rgba(14,28,87,.08); }
 .evento__fecha {
-  height: 76px; border-radius: 12px; background: #14297a; color: #fff;
+  height: 76px; border-radius: 12px; background: #5b2bb5; color: #fff;
   display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;
 }
-.evento__fecha--presencial { background: #14297a; }
+.evento__fecha--presencial { background: #5b2bb5; }
 .evento__fecha--virtual { background: var(--turquesa); }
 .evento__fecha--hibrido { background: var(--morado); }
 .evento__fecha strong { font-family: var(--fuente-titulos); font-size: 36px; font-weight: 800; letter-spacing: -0.03em; }

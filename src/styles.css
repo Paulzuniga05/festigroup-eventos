@@ -540,3 +540,18 @@ p { margin: 0; }
 .buscador__cuenta button { background: none; border: 0; padding: 4px 6px; color: var(--morado); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; }
 .mostrar-mas { display: flex; justify-content: center; margin-top: 20px; }
 .mostrar-mas .boton-secundario { margin-top: 0; }
+.login__certus {
+  height: 76px;
+  width: auto;
+  filter: none;
+}
+.panel__certus {
+  height: 52px;
+  width: auto;
+  filter: none;
+}
+.hero {
+  background:
+    linear-gradient(90deg, rgba(14, 28, 87, 0.9) 0%, rgba(14, 28, 87, 0.6) 55%, rgba(14, 28, 87, 0.3) 100%),
+    url('./assets/fondo-eventos.jpg') center / cover no-repeat;
+}

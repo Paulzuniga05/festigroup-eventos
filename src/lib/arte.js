@@ -191,7 +191,7 @@ export async function dibujarArte(canvas, { evento, plantilla, formato, qr, url 
   else puntos(ctx, W - m - 7 * W * 0.034, H - m - 6 * W * 0.034 - W * 0.03, 6, 8, W * 0.034, W * 0.004, p.puntos);
 
   const esc = base / 1080;
-  const logoAlto = horizontal ? 44 : W * 0.065;
+  const logoAlto = horizontal ? 64 : W * 0.11
   const detalle = `${evento.modalidad} · ${evento.lugar}`;
   const urlCorta = url.replace(/^https?:\/\//, '');
 

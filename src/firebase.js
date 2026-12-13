@@ -16,7 +16,6 @@ export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 
-// Solo cuentas de este dominio pueden entrar.
 export const googleProvider = new GoogleAuthProvider();
 // Muestra siempre el selector de cuentas de Google (cualquier cuenta puede iniciar sesión).
 googleProvider.setCustomParameters({

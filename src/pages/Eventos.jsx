@@ -2,11 +2,11 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import { listarEventos, formatearFecha } from '../lib/eventos';
-import Afiche from '../components/Afiche';
 import { yaOcurrio } from '../lib/validacion';
 import FechaBloque from '../components/FechaBloque';
 import CompartirEvento from '../components/CompartirEvento';
-import { TITULO_EVENTOS } from '../marca';
+import { LOGO, TITULO_EVENTOS } from '../marca';
+import fotoSalon from '../assets/salon-eventos.jpg';
 
 const POR_PAGINA = 20;
 
@@ -141,8 +141,10 @@ export default function Eventos() {
             </Link>
           )}
         </div>
-        <Afiche variante="papel" className="hero__afiche hero__afiche--uno" />
-        <Afiche variante="orquidea" className="hero__afiche hero__afiche--dos" />
+        <div className="hero__lado">
+          {LOGO && <img src={LOGO} alt="FESTIGROUP" className="hero__logo" />}
+          <img src={fotoSalon} alt="" className="hero__foto" />
+        </div>
       </header>
 
       <div className="resumen" role="group" aria-label="Filtrar eventos">

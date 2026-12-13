@@ -557,14 +557,27 @@ p { margin: 0; }
 .login__marca > p { color: #ecd9ff; }
 .login__form { border-top: 4px solid #fb499d; }
 
-/* Recuadro del panel con la imagen de fondo */
+/* Recuadro del panel: degradado morado, logo y foto a la derecha */
 .hero {
-  background:
-    linear-gradient(90deg, rgba(42, 15, 77, 0.9) 0%, rgba(42, 15, 77, 0.6) 55%, rgba(42, 15, 77, 0.3) 100%),
-    url('./assets/fondo-eventos.jpg') center / cover no-repeat;
+  background: linear-gradient(100deg, #2f1257 0%, #4d2a7e 50%, #8f6fc0 100%);
 }
-.hero::before { display: none; }
+.hero::before,
+.hero::after { display: none; }
 
-@media (max-width: 700px) {
-  .panel__certus { height: 34px; }
+.hero__lado {
+  position: absolute; z-index: 1;
+  right: 32px; top: 28px; bottom: 80px;
+  display: flex; align-items: center; gap: 24px;
 }
+.hero__logo {
+  height: 150px; width: auto;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+}
+.hero__foto {
+  height: 100%; width: 340px; object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 1180px) { .hero__logo { display: none; } }
+@media (max-width: 900px) { .hero__lado { display: none; } }
